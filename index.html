@@ -162,10 +162,51 @@ main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;
 #printRoot .legend .sw{display:inline-block;width:1.4em;height:.9em;vertical-align:middle;margin:0 .3em 0 1em;border:1px solid #c9b07a}
 #printRoot .legend .sw:first-child{margin-left:0}
 @page{size:A4 landscape;margin:10mm 12mm 13mm}
+/* Sequence view: bars across weeks, on screen and on the A3 printout */
+.seq-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:#fff}
+.seq{display:grid;font-size:12px;line-height:1.25;position:relative}
+.seq .sh{background:#eaf0f3;font-weight:700;color:#345264;font-size:11px;text-align:center;padding:6px 3px;border-right:1px solid #dde5ea;border-bottom:1px solid #cfd9e0;line-height:1.15}
+.seq .sh small{display:block;font-weight:450;color:#637381;font-size:10px;margin-top:2px}
+.seq .sh.brk{background:#f1f3f5;color:#637381}
+.seq .sh.corner{text-align:left;padding-left:10px}
+.seq .gl{padding:6px 10px;font-weight:700;color:#244356;background:#f5f8fa;border-right:1px solid #cfd9e0;border-top:1px solid #cfd9e0;font-size:12px;display:flex;align-items:flex-start;position:sticky;left:0;z-index:2}
+.seq .gl.loc{font-weight:600;color:#637381;font-style:italic;background:#fafbfc;border-top:1px dashed #dde5ea;font-size:11px}
+.seq .bg{border-right:1px solid #edf1f4;border-top:1px solid #cfd9e0}
+.seq .bg.loc{border-top:1px dashed #e3e9ed}
+.seq .bg.brk{background:#f8f9fa}
+.seq .bar{margin:3px 2px;border-radius:6px;padding:4px 7px;font-size:11.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;border-left:3px solid rgba(0,0,0,.18);min-height:22px;overflow-wrap:break-word;hyphens:auto}
+.seq .bar[data-go]{cursor:pointer}.seq .bar[data-go]:hover{filter:brightness(.96)}
+.seq .b-ilo{background:#e4edf8}.seq .b-assess{background:#fbe2b8}.seq .b-feedback{background:#f8e1e7}.seq .b-activities{background:#e0f0e7}.seq .b-instruction{background:#e1ecf7}.seq .b-topics{background:#eef1f3}.seq .b-modules{background:#e9e2f5}
+.seq .bar.l-campus{background:#d7efe9;border-left-color:#2a8a74}.seq .bar.l-online{background:#e6e0f6;border-left-color:#6c55b5}.seq .bar.l-both{background:linear-gradient(90deg,#d7efe9,#e6e0f6);border-left-color:#4b6f99}.seq .bar.l-none{background:#f1f3f5;border-left-color:#b8c2c9}
+.seq .bar.loc{font-style:italic;-webkit-line-clamp:2}
+.seq .bar.b-ilo{display:block;white-space:nowrap;text-overflow:ellipsis}
+#seqRoot .seq .bar.b-ilo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#seqRoot .ilo-key{columns:2;column-gap:2em;font-size:.92em;margin:.6em 0 0;padding:0;list-style:none}#seqRoot .ilo-key li{break-inside:avoid;margin:0 0 .2em}#seqRoot .ilo-key-h{font-weight:700;color:#173f58;margin:.7em 0 0;font-size:.95em}
+.seq-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#4c606e;margin-top:10px;align-items:center}
+.seq-legend .sw{display:inline-block;width:16px;height:11px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.seq-sub{margin-top:18px}.seq-sub h3{font-size:14px;margin:0;color:#244356}
+.seq-sub .panel-head{margin-bottom:10px}
+.item.compact{padding:10px 12px}.item.compact .grid{gap:8px;align-items:end}.item.compact .field input,.item.compact .field select{padding:7px 9px}
+.item.flash{box-shadow:0 0 0 3px #f0c36d}
+#seqRoot{display:none;font:var(--sf,8pt)/1.25 Arial,Helvetica,sans-serif;color:#172b3a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#seqRoot.measuring{display:block;position:absolute;left:-99999px;top:0;width:404mm;background:#fff}
+#seqRoot *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#seqRoot .seq{font-size:1em;border:1px solid #8b98a1}
+#seqRoot .seq .sh{font-size:.9em;border-color:#a9b4bb}#seqRoot .seq .sh small{font-size:.85em}
+#seqRoot .seq .gl{font-size:1em;position:static;border-color:#a9b4bb}#seqRoot .seq .gl.loc{font-size:.9em}
+#seqRoot .seq .bg{border-color:#d0d7dc}#seqRoot .seq .bar{font-size:.95em;-webkit-line-clamp:unset;display:block;padding:.3em .5em;margin:.2em .15em}
+#seqRoot .doc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2em;margin:0 0 .6em;border-bottom:2px solid #163d55;padding-bottom:.35em}
+#seqRoot .doc-title{font-size:1.9em;font-weight:700;margin:0;color:#163d55;line-height:1.15}
+#seqRoot .doc-kicker{font-size:.85em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#536572;margin:0 0 .2em}
+#seqRoot .seq-meta{display:flex;gap:2.2em;flex-wrap:wrap;font-size:.95em;color:#445762;text-align:right;justify-content:flex-end}
+#seqRoot .seq-meta strong{display:block;color:#163d55;font-size:.9em;text-transform:uppercase;letter-spacing:.05em}
+#seqRoot .seq-legend{font-size:.9em;margin-top:.5em;color:#445762}
+#seqRoot .seq-legend .sw{width:1.4em;height:.9em}
 @media print{
   body{background:#fff}
   .topbar,.shell,.toast,.abc-dialog{display:none!important}
-  #printRoot{display:block!important}
+  body:not(.print-seq) #printRoot{display:block!important}
+  body.print-seq #seqRoot{display:block!important}
 }
 </style>
 </head>
@@ -179,6 +220,7 @@ main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;
       <button class="btn btn-light" id="uploadBtn" title="Open a .json course map file you saved earlier">Open saved file</button>
       <button class="btn btn-light" id="downloadBtn" title="Download this course map as a .json file you can reopen later">Save to file</button>
     </div>
+    <button class="btn btn-light" id="printSeqBtn" title="Print the sequence view on one A3 landscape sheet. Choose Save as PDF in the print dialog for a PDF.">Print sequence (A3)</button>
     <button class="btn btn-primary" id="printBtn" title="Open the formatted A4 printout. Choose Save as PDF in the print dialog for a PDF.">Print or save PDF</button>
     <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
   </div>
@@ -198,9 +240,12 @@ main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;
       <div class="field span-2"><label for="year">Year</label><input id="year" placeholder="e.g. 2027"></div>
       <div class="field span-2"><label for="semester">Semester</label><input id="semester" placeholder="e.g. Semester 1" list="semesterList"></div>
       <div class="field span-2"><label for="points">Points</label><input id="points" type="number" min="0" step="1" placeholder="e.g. 15"><p class="field-note" id="pointsNote"></p></div>
+      <div class="field span-4"><label for="team">Teaching team</label><input id="team" placeholder="Coordinator and others who design or teach the course"></div>
+      <div class="field span-2"><label for="studyMode">Study mode(s)</label><input id="studyMode" list="modeList" placeholder="e.g. On campus"></div>
       <div class="field span-6"><label for="prescription">Course prescription</label><textarea id="prescription" class="short" placeholder="The official course description from the calendar"></textarea></div>
       <div class="field span-6"><label for="overview">Course overview</label><textarea id="overview" placeholder="What the course is about, who it is for and how it fits the programme"></textarea></div>
     </div>
+    <datalist id="modeList"><option>On campus</option><option>Online</option><option>Blended</option><option>On campus and online</option></datalist>
     <datalist id="semesterList"><option>Semester 1</option><option>Semester 2</option><option>Summer School</option><option>Quarter 1</option><option>Quarter 2</option><option>Quarter 3</option><option>Quarter 4</option></datalist>
   </section>
 
@@ -234,6 +279,14 @@ main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;
   <section class="panel">
     <div class="panel-head"><div><h2>6. Course map at a glance</h2><p class="hint">Which outcomes each week covers, and when each assessment runs. Click a cell in an outcome row to add or remove that outcome for the week.</p></div></div>
     <div id="mapBox"></div>
+  </section>
+
+  <section class="panel" id="seqPanel">
+    <div class="panel-head"><div><h2>7. Sequence view</h2><p class="hint">The whole course on one page: each element is a bar across the weeks it runs, with where or how it happens underneath. <button type="button" class="abc-help" data-help="seqDialog">How to use this view</button></p></div>
+      <div class="head-actions"><button class="btn btn-light btn-small" id="fillSeq" title="Create instruction, activity and feedback bars from what you wrote in the weekly plan">Fill from weekly plan</button><button class="btn btn-primary btn-small" id="printSeqBtn2">Print sequence (A3)</button></div></div>
+    <div id="seqBox"></div>
+    <p class="note" style="margin:8px 0 0">Outcomes come from the weeks they're covered in (section 5), assessments from their start and due weeks (section 3) and topics from the weekly plan. Add modules, instruction, learning activities and feedback below. Click a bar to edit it.</p>
+    <div id="seqEditors"></div>
   </section>
 </main>
 
@@ -270,11 +323,13 @@ main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;
     <button class="btn btn-light" type="button" data-help="assessDialog">Planning assessment</button>
     <button class="btn btn-light" type="button" data-help="laneDialog">The two-lane approach</button>
     <button class="btn btn-light" type="button" data-help="weeksDialog">Planning the weeks</button>
+    <button class="btn btn-light" type="button" data-help="seqDialog">Using the sequence view</button>
   </section>
 </aside>
 </div>
 
 <div id="printRoot" aria-hidden="true"></div>
+<div id="seqRoot" aria-hidden="true"></div>
 
 <dialog id="iloDialog" class="abc-dialog" aria-labelledby="iloDialogTitle"><div class="abc-dialog-body">
   <div class="abc-dialog-head">
@@ -397,22 +452,54 @@ main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;
       <p>Use "Mid-semester break comes after" at the top of the week list to put the break where it falls in your semester. The break weeks move with anything planned in them, and the dates stay in calendar order.</p><p>Mid-semester breaks are a good time for catch-up, feedback on early assessment or optional revision. Study week and exam weeks hold the final exam and any revision support. Leave a week empty and it is left out of the printout, unless you tick the option to include empty weeks.</p></section>
   </div>
 </div></dialog>
+<dialog id="seqDialog" class="abc-dialog" aria-labelledby="seqDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="seqDialogTitle">Using the sequence view</h2>
+    <p>The sequence view lays the whole course out on one A3 sheet, so that anyone can see how outcomes, assessment and teaching line up over the semester. It is useful for planning with a teaching team, for course reviews, and as a starting point when designing blended or online courses.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>The rows</h3>
+      <table class="help-table"><thead><tr><th>Row</th><th>What it shows</th><th>Where it comes from</th></tr></thead><tbody>
+      <tr><td>Intended learning outcomes</td><td>The weeks in which each outcome is developed.</td><td>Outcomes covered in each week (section 5). Consecutive weeks join into one bar.</td></tr>
+      <tr><td>Assessment</td><td>Formal, graded tasks, from when students start to when they are due.</td><td>Start and due weeks, location / tool (section 3).</td></tr>
+      <tr><td>Feedback</td><td>Points where students find out how they are going. Feedback can come from teachers, peers, automated quizzes, model answers or self-review.</td><td>Added here.</td></tr>
+      <tr><td>Learning activities</td><td>Non-assessed tasks that need students to take part actively, and that build towards the assessment.</td><td>Added here.</td></tr>
+      <tr><td>Instruction</td><td>Where students listen, read or watch: lectures, demonstrations, readings and videos.</td><td>Added here.</td></tr>
+      <tr><td>Topics</td><td>The main concepts covered each week.</td><td>Topics covered in each week (section 5).</td></tr>
+      <tr><td>Modules</td><td>Blocks of several weeks with one overall focus. Many courses have three to six.</td><td>Added here.</td></tr>
+      </tbody></table></section>
+    <section class="abc-type help-card"><h3>Location / tool</h3>
+      <p>Under assessment, feedback, activities and instruction, a second row says where or how each one happens: a lab, lecture theatre or tutorial room, or an online tool such as a discussion board, quiz or video platform.</p>
+      <p>Mark each one as on campus, online or both. The colours then show the course's blend of on-campus and online learning at a glance.</p></section>
+    <section class="abc-type help-card"><h3>Reading the sheet</h3>
+      <ul><li>Each outcome bar should overlap with at least one assessment bar, plus activities that let students practise before the assessment.</li>
+      <li>Feedback should arrive before the next assessment that builds on it.</li>
+      <li>Long runs of instruction with no activities suggest adding something more active.</li>
+      <li>Fill from weekly plan turns what you wrote in section 5 into bars to start from. Weeks in a row with the same text become one bar.</li></ul></section>
+  </div>
+</div></dialog>
 <div id="toast" class="toast hidden" role="status"></div>
 
 <script>
 const FACULTIES=["Law","Arts and Education","Business School","Engineering and Design","Medical and Health Sciences","Science","Other"];
 const ASSESS_TYPES=["Assignment","Essay","Report","Test","Quiz","Exam","Presentation","Project","Portfolio","Practical or lab","Reflection","Participation","Formative task"];
 const DEFAULT_WEEKS=["Before publish","2 weeks prior","1 week prior","Week 1","Week 2","Week 3","Week 4","Week 5","Week 6","Mid-sem. 1","Mid-sem. 2","Week 7","Week 8","Week 9","Week 10","Week 11","Week 12","Study week","Exam Week 1","Exam Week 2"];
-const DETAIL_KEYS=["faculty","facultyOther","programme","code","title","year","semester","points","prescription","overview","methods"];
-const A_FIELDS=["name","type","start","due","dueDate","grade","mode","gp","lane","hours"];
+const DETAIL_KEYS=["faculty","facultyOther","programme","code","title","year","semester","points","team","studyMode","prescription","overview","methods"];
+const A_FIELDS=["name","type","start","due","dueDate","grade","mode","gp","lane","hours","location","where"];
+const SEQ_ROWS=[["modules","Modules","e.g. Module 1: How people learn","module"],["instruction","Instruction","e.g. Weekly lecture","instruction"],["activities","Learning activities","e.g. Case study tutorials","activity"],["feedback","Feedback","e.g. Quiz feedback (automated)","feedback"]];
+const S_FIELDS=["row","text","start","end","location","where"];
+const WHERE=[["","Not set"],["campus","On campus"],["online","Online"],["both","Both"]];
 const W_FIELDS=["label","dates","objectives","topics","readings","activities","feedback"];
 const W_TEXT=[["objectives","Weekly learning objectives","What students will be able to do by the end of the week"],["topics","Topics covered","One topic per line"],["readings","Readings","Set readings or preparation, one per line"],["activities","Learning activities","e.g. Lecture (sync), online quiz (async)"],["feedback","Evaluation and feedback","e.g. Exit ticket, feedback on drafts"]];
 const STORAGE_KEY="courseMap.map.v1";
+const MM=96/25.4;
 const newId=p=>p+Math.random().toString(36).slice(2,9);
 const blankOutcome=()=>({id:newId("o"),text:""});
-const blankAssessment=()=>({id:newId("a"),name:"",type:"",start:"",due:"",dueDate:"",grade:"",mode:"",gp:"",lane:"",hours:"",ilos:[]});
+const blankAssessment=()=>({id:newId("a"),name:"",type:"",start:"",due:"",dueDate:"",grade:"",mode:"",gp:"",lane:"",hours:"",location:"",where:"",ilos:[]});
+const blankSeq=(row,start,end)=>({id:newId("s"),row,text:"",start:start||"",end:end||start||"",location:"",where:""});
 const blankWeek=label=>({id:newId("w"),label:label||"",dates:"",objectives:"",topics:"",readings:"",activities:"",feedback:"",ilos:[]});
-function blank(){const p={};DETAIL_KEYS.forEach(k=>p[k]="");p.outcomes=[blankOutcome()];p.assessments=[blankAssessment()];p.weeks=DEFAULT_WEEKS.map(blankWeek);p.includeEmptyWeeks=false;return p}
+function blank(){const p={};DETAIL_KEYS.forEach(k=>p[k]="");p.outcomes=[blankOutcome()];p.assessments=[blankAssessment()];p.weeks=DEFAULT_WEEKS.map(blankWeek);p.sequence=[];p.includeEmptyWeeks=false;return p}
 // Turn anything loaded from a file or the browser into a well-formed course map, so bad data can't break the page.
 function normalise(data){
   const str=v=>v==null?"":typeof v==="object"?"":String(v);
@@ -427,6 +514,10 @@ function normalise(data){
   const wIds=new Set(p.weeks.map(w=>w.id));
   p.assessments=arr(d.assessments).map(x=>{const o=obj(x),a={id:id(o.id,"a")};A_FIELDS.forEach(f=>a[f]=str(o[f]));
     if(!wIds.has(a.start))a.start="";if(!wIds.has(a.due))a.due="";a.ilos=arr(o.ilos).map(str).filter(i=>oIds.has(i));return a});
+  const rows=SEQ_ROWS.map(r=>r[0]),wh=WHERE.map(w=>w[0]);
+  p.sequence=arr(d.sequence).map(x=>{const o=obj(x),it={id:id(o.id,"s")};S_FIELDS.forEach(f=>it[f]=str(o[f]));
+    if(!rows.includes(it.row))it.row="activities";if(!wIds.has(it.start))it.start="";if(!wIds.has(it.end))it.end="";if(!wh.includes(it.where))it.where="";return it});
+  p.assessments.forEach(a=>{if(!wh.includes(a.where))a.where=""});
   p.includeEmptyWeeks=d.includeEmptyWeeks===true;
   return p;
 }
@@ -519,6 +610,8 @@ function renderAssessments(){
       <div class="field span-1"><div class="label-row"><label>Lane</label><button type="button" class="abc-help" data-help="laneDialog">?</button></div><select aria-label="Assessment ${i+1} lane" data-key="lane">${["","Lane 1","Lane 2"].map(x=>`<option value="${x}" ${a.lane===x?"selected":""}>${x||"Not set"}</option>`).join("")}</select></div>
       <div class="field span-2"><label>Learning hours</label><input aria-label="Assessment ${i+1} learning hours" data-key="hours" type="number" min="0" step="any" value="${esc(a.hours)}" placeholder="e.g. 30"></div>
       <div class="field span-3"><span class="lbl">Learning outcomes assessed</span>${chips(map,a.ilos,`Assessment ${i+1} outcomes`)}</div>
+      <div class="field span-4"><label>Location / tool</label><input aria-label="Assessment ${i+1} location or tool" data-key="location" value="${esc(a.location)}" placeholder="e.g. Exam hall, or submitted online"></div>
+      <div class="field span-2"><label>On campus or online</label><select aria-label="Assessment ${i+1} on campus or online" data-key="where">${WHERE.map(([v,l])=>`<option value="${v}" ${a.where===v?"selected":""}>${l}</option>`).join("")}</select></div>
       <div class="field span-3"><label>Graduate profile elements assessed</label><input aria-label="Assessment ${i+1} graduate profile elements" data-key="gp" value="${esc(a.gp)}" placeholder="e.g. GP1 Disciplinary knowledge, GP3 Communication"></div>
     </div></div>`).join("")||`<div class="graph-empty">No assessments yet. Use + Add assessment.</div>`;
 }
@@ -616,8 +709,8 @@ function mapGrid(p,forPrint){
     :`<div class="map-legend"><span><span class="dot"></span> Outcome covered that week</span><span><span class="dia"></span> Outcome assessed (assessment due)</span><span><span class="sw" style="background:#fbe9c8"></span>Assessment in progress</span><span><span class="sw" style="background:#e9a63c"></span>Due</span></div>`;
   return forPrint?table+legend:`<div class="map-scroll">${table}</div>${legend}`;
 }
-function renderMap(){$("mapBox").innerHTML=mapGrid(map,false)}
-function renderAll(){renderOutcomes();renderAssessments();renderWeeks();updateSummary()}
+function renderMap(){$("mapBox").innerHTML=mapGrid(map,false);renderSeq()}
+function renderAll(){renderOutcomes();renderAssessments();renderWeeks();renderSeqEditors();updateSummary()}
 function gradeCheck(p){
   const graded=p.assessments.filter(a=>has(a.grade));
   const total=round1(p.assessments.reduce((s,a)=>s+num(a.grade),0));
@@ -677,6 +770,7 @@ function cleanRefs(){
   const oIds=new Set(map.outcomes.map(o=>o.id)),wIds=new Set(map.weeks.map(w=>w.id));
   map.assessments.forEach(a=>{a.ilos=a.ilos.filter(i=>oIds.has(i));if(!wIds.has(a.start))a.start="";if(!wIds.has(a.due))a.due=""});
   map.weeks.forEach(w=>w.ilos=w.ilos.filter(i=>oIds.has(i)));
+  (map.sequence||[]).forEach(s=>{if(!wIds.has(s.start))s.start="";if(!wIds.has(s.end))s.end=""});
 }
 function confirmRemove(key,i){
   const it=map[key][i];
@@ -710,7 +804,7 @@ handleList("outcomes","outcomes",()=>{});
 handleList("assessments","assessments",e=>{if(["start","due","name"].includes(e.target.dataset.key))refreshWeekCards()});
 handleList("weeks","weeks",e=>{
   const k=e.target.dataset.key;
-  if(k==="label"||k==="dates"){refreshWeekCards();if(k==="label")renderBreakControl();document.querySelectorAll('#assessments select[data-key="start"],#assessments select[data-key="due"]').forEach(s=>{const v=s.value;s.innerHTML=weekOptions(v,"Not set")})}
+  if(k==="label"||k==="dates"){refreshWeekCards();if(k==="label"){renderBreakControl();refreshSeqSelects()}document.querySelectorAll('#assessments select[data-key="start"],#assessments select[data-key="due"]').forEach(s=>{const v=s.value;s.innerHTML=weekOptions(v,"Not set")})}
   else{const el=e.target.closest(".week"),i=Number(el.dataset.index);el.querySelector("summary").innerHTML=weekSummaryHtml(map.weeks[i],i)}
 });
 $("weeks").addEventListener("toggle",e=>{
@@ -758,10 +852,189 @@ $("fileInput").onchange=async e=>{
 };
 function mapHasContent(){
   syncFields();const p=map;
-  return DETAIL_KEYS.some(k=>has(p[k]))||p.outcomes.some(o=>has(o.text))||p.assessments.some(a=>A_FIELDS.some(f=>has(a[f]))||a.ilos.length)||p.weeks.some(weekHasContent)
+  return DETAIL_KEYS.some(k=>has(p[k]))||p.outcomes.some(o=>has(o.text))||p.assessments.some(a=>A_FIELDS.some(f=>has(a[f]))||a.ilos.length)||p.weeks.some(weekHasContent)||p.sequence.length>0
     ||p.weeks.length!==DEFAULT_WEEKS.length||p.weeks.some((w,i)=>w.label!==DEFAULT_WEEKS[i]);
 }
 $("newBtn").onclick=()=>{if(!mapHasContent()||confirm("Start a new course map? This clears the current map from this browser. Use Save to file first if you want to keep it.")){map=blank();openWeeks.clear();setFields()}};
+
+
+// ---------- Sequence view ----------
+const WHERE_LABEL=Object.fromEntries(WHERE);
+// Columns: every teaching week and mid-semester week, plus any other week that has something in it.
+function seqColumns(p,bars){
+  const used=new Set();bars.forEach(b=>{for(let i=b.from;i<=b.to;i++)used.add(i)});
+  return p.weeks.map((w,i)=>i).filter(i=>!isBreak(p.weeks[i])||isMidSem(p.weeks[i])||used.has(i));
+}
+// Merge consecutive weeks that hold the same line of text into one bar.
+function runsFromWeeks(p,getLines){
+  const out=[],open={};
+  p.weeks.forEach((w,i)=>{
+    const lines=getLines(w,i),seen=new Set();
+    lines.forEach(t=>{const k=t.toLowerCase();seen.add(k);if(open[k]&&open[k].to===i-1)open[k].to=i;else{open[k]={text:t,from:i,to:i};out.push(open[k])}});
+  });
+  return out;
+}
+function seqData(p){
+  const groups=[];
+  const span=(a,b)=>{const s=weekIndex(p,a),e=weekIndex(p,b);if(s<0&&e<0)return null;const x=s<0?e:s,y=e<0?s:e;return{from:Math.min(x,y),to:Math.max(x,y)}};
+  // Outcomes: one lane per outcome, a bar for each run of consecutive weeks.
+  const ilo=[];
+  p.outcomes.forEach((o,oi)=>{
+    let run=null;
+    p.weeks.forEach((w,i)=>{if(w.ilos.includes(o.id)){if(run&&run.to===i-1)run.to=i;else{run={kind:"ilo",lane:oi,from:i,to:i,text:`ILO ${oi+1}${has(o.text)?": "+o.text:""}`,title:`${oi+1}. ${o.text||"Outcome "+(oi+1)}`};ilo.push(run)}}});
+  });
+  groups.push({key:"ilo",label:"Intended learning outcomes",bars:ilo,lanes:Math.max(1,p.outcomes.length),fixedLanes:true});
+  const assess=p.assessments.map((a,i)=>{const sp=aSpan(p,a);if(!sp)return null;const g=has(a.grade)?` (${round1(num(a.grade))}%)`:"";
+    return{kind:"assess",from:sp.from,to:sp.to,text:aName(a,i)+g+(sp.due>=0?" · due "+(p.weeks[sp.due].label||""):""),loc:a.location,where:a.where,go:"a:"+a.id}}).filter(Boolean);
+  groups.push({key:"assess",label:"Assessment",bars:assess,loc:true});
+  const items=row=>p.sequence.filter(s=>s.row===row).map(s=>{const sp=span(s.start,s.end);return sp?{kind:row,...sp,text:s.text||"(untitled)",loc:s.location,where:s.where,go:"s:"+s.id}:null}).filter(Boolean);
+  groups.push({key:"feedback",label:"Feedback",bars:items("feedback"),loc:true});
+  groups.push({key:"activities",label:"Learning activities",bars:items("activities"),loc:true});
+  groups.push({key:"instruction",label:"Instruction",bars:items("instruction"),loc:true});
+  const topics=runsFromWeeks(p,w=>{const t=String(w.topics||"").split("\n").map(x=>x.trim()).filter(Boolean).join("; ");return t?[t]:[]}).map(r=>({kind:"topics",...r}));
+  groups.push({key:"topics",label:"Topics",bars:topics});
+  groups.push({key:"modules",label:"Modules",bars:items("modules")});
+  return groups;
+}
+// Pack bars into as few lanes as possible without overlaps.
+function packLanes(bars){
+  const ends=[];
+  [...bars].sort((a,b)=>a.from-b.from||b.to-a.to).forEach(b=>{let l=ends.findIndex(e=>e<b.from);if(l<0){l=ends.length;ends.push(-1)}ends[l]=b.to;b.lane=l});
+  return Math.max(1,ends.length);
+}
+function seqGrid(p,forPrint){
+  const groups=seqData(p);
+  const all=groups.flatMap(g=>g.bars);
+  const cols=seqColumns(p,all);
+  if(!cols.length)return `<div class="graph-empty">Add weeks in section 5 to see the sequence.</div>`;
+  const colOf={};cols.forEach((wi,c)=>colOf[wi]=c+2);
+  const W=p.weeks;
+  let html="",r=2;
+  html+=`<div class="sh corner" style="grid-column:1;grid-row:1">${forPrint?"":"Week"}</div>`;
+  cols.forEach((wi,c)=>html+=`<div class="sh${isBreak(W[wi])?" brk":""}" style="grid-column:${c+2};grid-row:1">${esc(W[wi].label||"—")}${has(W[wi].dates)?`<small>${esc(W[wi].dates)}</small>`:""}</div>`);
+  const place=(b,row,cls,text,title,go)=>{
+    // Clip to visible columns (all touched weeks are visible, so this only guards odd data).
+    let a=b.from,z=b.to;while(a<=z&&colOf[a]==null)a++;while(z>=a&&colOf[z]==null)z--;if(a>z)return "";
+    return `<div class="bar ${cls}" style="grid-column:${colOf[a]}/${colOf[z]+1};grid-row:${row}" title="${esc(title)}"${go&&!forPrint?` data-go="${go}"`:""}>${esc(text)}</div>`;
+  };
+  const bgRow=(row,span,extra)=>cols.map((wi,c)=>`<div class="bg${extra}${isBreak(W[wi])?" brk":""}" style="grid-column:${c+2};grid-row:${row}/span ${span}"></div>`).join("");
+  groups.forEach(g=>{
+    const lanes=g.fixedLanes?g.lanes:packLanes(g.bars);
+    html+=`<div class="gl" style="grid-column:1;grid-row:${r}/span ${lanes}">${g.label}</div>`+bgRow(r,lanes,"");
+    g.bars.forEach(b=>html+=place(b,r+b.lane,"b-"+g.key,b.text,b.title||b.text,b.go));
+    r+=lanes;
+    if(g.loc){
+      const withLoc=g.bars;
+      html+=`<div class="gl loc" style="grid-column:1;grid-row:${r}/span ${lanes}">Location / tool</div>`+bgRow(r,lanes," loc");
+      withLoc.forEach(b=>{if(!has(b.loc)&&!b.where)return;const wl=b.where?WHERE_LABEL[b.where]:"";const t=[b.loc,wl&&!has(b.loc)?wl:""].filter(has).join("");
+        html+=place(b,r+b.lane,"loc l-"+(b.where||"none"),t||wl,[b.loc,wl].filter(has).join(" · "),b.go)});
+      r+=lanes;
+    }
+  });
+  const grid=`<div class="seq" style="grid-template-columns:${forPrint?"9em":"150px"} repeat(${cols.length},minmax(${forPrint?"0":"92px"},1fr))">${html}</div>`;
+  const legend=`<div class="seq-legend"><span><b>Location / tool:</b></span><span><span class="sw" style="background:#d7efe9;border-left:3px solid #2a8a74"></span>On campus</span><span><span class="sw" style="background:#e6e0f6;border-left:3px solid #6c55b5"></span>Online</span><span><span class="sw" style="background:linear-gradient(90deg,#d7efe9,#e6e0f6);border-left:3px solid #4b6f99"></span>Both</span><span><span class="sw" style="background:#f1f3f5;border-left:3px solid #b8c2c9"></span>Not set</span></div>`;
+  return forPrint?grid+legend:`<div class="seq-scroll">${grid}</div>${legend}`;
+}
+function renderSeq(){const b=$("seqBox");if(b)b.innerHTML=seqGrid(map,false)}
+function seqItemHtml(s,i){
+  return `<div class="item compact" data-index="${i}" data-id="${s.id}"><div class="grid">
+    <div class="field span-2"><label>Description</label><input data-key="text" aria-label="Description" value="${esc(s.text)}" placeholder="${esc((SEQ_ROWS.find(r=>r[0]===s.row)||[])[2]||"")}"></div>
+    <div class="field span-1"><label>From</label><select data-key="start" aria-label="From week">${weekOptions(s.start,"Not set")}</select></div>
+    <div class="field span-1"><label>To</label><select data-key="end" aria-label="To week">${weekOptions(s.end,"Not set")}</select></div>
+    ${s.row==="modules"?`<div class="field span-2" style="display:flex;justify-content:flex-end;gap:5px">${moveBtns}<button class="icon-btn" data-action="remove">Remove</button></div>`:
+    `<div class="field span-1"><label>Location / tool</label><input data-key="location" aria-label="Location or tool" value="${esc(s.location)}" placeholder="e.g. Lab, Canvas"></div>
+    <div class="field span-1"><label>Where</label><select data-key="where" aria-label="On campus or online">${WHERE.map(([v,l])=>`<option value="${v}" ${s.where===v?"selected":""}>${l}</option>`).join("")}</select></div>
+    <div class="field span-6" style="display:flex;justify-content:flex-end;gap:5px;margin-top:-2px">${moveBtns}<button class="icon-btn" data-action="duplicate">Duplicate</button><button class="icon-btn" data-action="remove">Remove</button></div>`}
+  </div></div>`;
+}
+function renderSeqEditors(){
+  $("seqEditors").innerHTML=SEQ_ROWS.map(([row,label,,one])=>{
+    const list=map.sequence.map((s,i)=>[s,i]).filter(([s])=>s.row===row);
+    return `<div class="seq-sub" data-row="${row}"><div class="panel-head"><h3>${label} <span class="note">(${list.length})</span></h3><button class="btn btn-light btn-small" data-add="${row}">+ Add ${one}</button></div>
+      <div class="item-list">${list.map(([s,i])=>seqItemHtml(s,i)).join("")||`<p class="note" style="margin:0">None yet.</p>`}</div></div>`;
+  }).join("");
+}
+function refreshSeqSelects(){
+  document.querySelectorAll('#seqEditors .item').forEach(el=>{const s=map.sequence[Number(el.dataset.index)];if(!s)return;
+    el.querySelector('[data-key="start"]').innerHTML=weekOptions(s.start,"Not set");el.querySelector('[data-key="end"]').innerHTML=weekOptions(s.end,"Not set")});
+}
+$("seqEditors").addEventListener("input",e=>{
+  const item=e.target.closest(".item"),k=e.target.dataset.key;if(!item||!k)return;
+  const s=map.sequence[Number(item.dataset.index)];if(!s)return;
+  s[k]=e.target.value;
+  // Keep the span sensible: setting From with no To (or To before From) moves To along.
+  if(k==="start"&&s.start&&(!s.end||weekIndex(map,s.end)<weekIndex(map,s.start))){s.end=s.start;item.querySelector('[data-key="end"]').value=s.end}
+  if(k==="end"&&s.end&&!s.start){s.start=s.end;item.querySelector('[data-key="start"]').value=s.start}
+  updateSummary();
+});
+$("seqEditors").addEventListener("click",e=>{
+  const add=e.target.closest("[data-add]");
+  if(add){map.sequence.push(blankSeq(add.dataset.add));renderSeqEditors();updateSummary();const its=document.querySelectorAll(`#seqEditors [data-row="${add.dataset.add}"] .item input[data-key="text"]`);its[its.length-1]?.focus();return}
+  const b=e.target.closest("button[data-action]");if(!b)return;
+  const i=Number(b.closest(".item").dataset.index),s=map.sequence[i],act=b.dataset.action;
+  const same=map.sequence.map((x,j)=>[x,j]).filter(([x])=>x.row===s.row).map(([,j])=>j),pos=same.indexOf(i);
+  if(act==="remove"){if(has(s.text)&&!confirm(`Remove "${s.text}"?`))return;map.sequence.splice(i,1)}
+  if(act==="duplicate")map.sequence.splice(i+1,0,{...s,id:newId("s")});
+  if(act==="up"&&pos>0){const j=same[pos-1];[map.sequence[j],map.sequence[i]]=[map.sequence[i],map.sequence[j]]}
+  if(act==="down"&&pos<same.length-1){const j=same[pos+1];[map.sequence[j],map.sequence[i]]=[map.sequence[i],map.sequence[j]]}
+  renderSeqEditors();updateSummary();
+});
+// Clicking a bar jumps to the thing it came from.
+$("seqBox").addEventListener("click",e=>{
+  const bar=e.target.closest("[data-go]");if(!bar)return;
+  const [t,id]=bar.dataset.go.split(":");
+  let el=null;
+  if(t==="s")el=document.querySelector(`#seqEditors .item[data-id="${id}"]`);
+  if(t==="a"){const i=map.assessments.findIndex(a=>a.id===id);el=document.querySelectorAll("#assessments .item")[i]}
+  if(!el)return;
+  el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1400);
+  const f=el.querySelector("input");if(f)f.focus({preventScroll:true});
+});
+// Start the sequence from the weekly plan: readings and lecture-type activities become instruction,
+// other activities become learning activities, and the evaluation and feedback box becomes feedback.
+const INSTRUCTION_RE=/lecture|reading|video|demonstrat|presentation by|podcast|recorded/i;
+function fillFromWeeks(){
+  // Set-up weeks before teaching starts hold admin tasks, not teaching, so they're left out.
+  const prep=w=>/prior|before/i.test(w.label||"");
+  const L=(s,w)=>prep(w)?[]:String(s||"").split("\n").map(x=>x.trim()).filter(Boolean);
+  const src={
+    instruction:runsFromWeeks(map,w=>[...L(w.readings,w).map(x=>"Reading: "+x),...L(w.activities,w).filter(x=>INSTRUCTION_RE.test(x))]),
+    activities:runsFromWeeks(map,w=>L(w.activities,w).filter(x=>!INSTRUCTION_RE.test(x))),
+    feedback:runsFromWeeks(map,w=>L(w.feedback,w))
+  };
+  const filled=[],skipped=[];
+  Object.entries(src).forEach(([row,runs])=>{
+    const name=SEQ_ROWS.find(r=>r[0]===row)[1];
+    if(map.sequence.some(s=>s.row===row)){skipped.push(name);return}
+    if(!runs.length)return;
+    runs.forEach(r=>{const where=/\(async\)|online|canvas|forum|quiz/i.test(r.text)?"online":/\(sync\)|lecture|tutorial|lab|workshop|in class|in tutorial/i.test(r.text)?"campus":"";
+      map.sequence.push({...blankSeq(row,map.weeks[r.from].id,map.weeks[r.to].id),text:r.text.replace(/\s*\((a?sync)\)\s*$/i,""),where})});
+    filled.push(name);
+  });
+  renderSeqEditors();updateSummary();
+  if(filled.length)toast(`Added ${filled.join(", ").toLowerCase()} from the weekly plan.${skipped.length?` ${skipped.join(" and ")} already had bars, so ${skipped.length>1?"they were":"it was"} left alone.`:""} Check the on campus / online settings.`);
+  else if(skipped.length)toast("Those rows already have bars. Remove them first to fill from the weekly plan again.");
+  else toast("Nothing to add yet. Fill in readings, activities or feedback in section 5 first.");
+}
+$("fillSeq").onclick=fillFromWeeks;
+// A3 printout of the sequence, scaled to fit on one sheet.
+const SEQ_W=(420-16)*MM,SEQ_H=(297-16)*MM;
+function printSeq(){
+  const p=collect(),root=$("seqRoot");
+  const faculty=p.faculty==="Other"?(p.facultyOther||""):p.faculty;
+  const meta=[["Teaching team",p.team],["Study mode",p.studyMode],["Semester",[p.semester,p.year].filter(has).join(" ")],["Points",p.points],["Faculty",faculty]].filter(m=>has(m[1]));
+  root.innerHTML=`<div class="doc-head"><div><p class="doc-kicker">Course sequence</p><h1 class="doc-title">${esc([p.code,p.title].filter(has).join(" · ")||"Untitled course")}</h1></div><div class="seq-meta">${meta.map(m=>`<div><strong>${m[0]}</strong>${esc(m[1])}</div>`).join("")}</div></div>${seqGrid(p,true)}${p.outcomes.some(o=>has(o.text))?`<p class="ilo-key-h">Intended learning outcomes · by the end of this course, students will be able to:</p><ol class="ilo-key">${p.outcomes.map((o,i)=>`<li><strong>${i+1}.</strong> ${esc(o.text)}</li>`).join("")}</ol>`:""}`;
+  root.classList.add("measuring");root.style.zoom="";
+  const setFont=pt=>root.style.setProperty("--sf",pt+"pt");
+  const sizes=[11,10,9.5,9,8.5,8,7.5,7,6.5,6];
+  const chosen=sizes.find(pt=>{setFont(pt);return root.scrollHeight<=SEQ_H*0.98})||6;
+  setFont(chosen);
+  const h=root.scrollHeight;
+  root.classList.remove("measuring");
+  if(h>SEQ_H*0.98)root.style.zoom=(SEQ_H*0.98/h).toFixed(3);
+  let st=$("printPageStyle");if(!st){st=document.createElement("style");st.id="printPageStyle";document.head.appendChild(st)}
+  st.textContent=`@page{size:A3 landscape;margin:8mm}`;
+}
 
 // ---------- Printout ----------
 function escPrint(s){return esc(s).replace(/\n/g,"<br>")}
@@ -783,7 +1056,7 @@ function buildPrint(p){
   // Details
   const metaCells=[["Faculty",faculty],["Programme",p.programme],["Course code",p.code],["Year",p.year],["Semester",p.semester],["Points",p.points]];
   const meta=table(metaCells.map(c=>c[0]),[`<tr>${metaCells.map(c=>`<td>${escPrint(c[1])}</td>`).join("")}</tr>`],"meta",["22%","26%","13%","11%","15%","13%"]);
-  const descRows=[["Course prescription",p.prescription],["Course overview",p.overview]].filter(r=>has(r[1]));
+  const descRows=[["Teaching team",p.team],["Study mode(s)",p.studyMode],["Course prescription",p.prescription],["Course overview",p.overview]].filter(r=>has(r[1]));
   const desc=descRows.length?`<table class="doc-table">${`<colgroup><col style="width:15%"><col></colgroup>`}<tbody>${descRows.map(r=>`<tr><th>${r[0]}</th><td>${escPrint(r[1])}</td></tr>`).join("")}</tbody></table>`:"";
   // Outcomes and methods
   const outcomes=table(["#","Intended learning outcome"],p.outcomes.length?p.outcomes.map((o,i)=>`<tr><td class="num">${i+1}</td><td>${escPrint(o.text)}</td></tr>`):[`<tr><td colspan="2" class="muted-print">No learning outcomes entered.</td></tr>`],"",["2.6em","auto"]);
@@ -829,14 +1102,14 @@ function buildPrint(p){
     ${meta}${desc}${middle}${secA}${secMap}${secW}
   </div>`;
 }
-const MM=96/25.4,PAGE_H=(210-10-13)*MM; // printable height of A4 landscape in CSS px
+const PAGE_H=(210-10-13)*MM; // printable height of A4 landscape in CSS px
 function printDoc(){
   const p=collect(),root=$("printRoot");
   root.classList.add("measuring");
   root.innerHTML=buildPrint(p);
   const setFont=pt=>root.style.setProperty("--pf",pt+"pt");
   // Use the largest text size (10pt down to 7.5pt) that doesn't add pages compared with the smallest size.
-  const pages=pt=>{setFont(pt);return Math.ceil(root.scrollHeight/(PAGE_H*0.95))};
+  const pages=pt=>{setFont(pt);return Math.ceil(root.scrollHeight/(PAGE_H*0.88))};
   const sizes=[10,9.5,9,8.5,8,7.5],least=pages(7.5);
   const chosen=sizes.find(pt=>pages(pt)<=least)||8;
   setFont(chosen);
@@ -849,10 +1122,14 @@ function printDoc(){
   // Footer on every page with course and page numbers.
   const cssStr=v=>'"'+String(v||"").replace(/[\\"]/g,"\\$&").replace(/[\n\r]/g," ")+'"';
   let st=$("printPageStyle");if(!st){st=document.createElement("style");st.id="printPageStyle";document.head.appendChild(st)}
-  st.textContent=`@page{@bottom-left{content:${cssStr(["Course map",p.code,p.title].filter(has).join(" · "))};font:7pt Arial,sans-serif;color:#667680}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7pt Arial,sans-serif;color:#667680}}`;
+  st.textContent=`@page{size:A4 landscape;margin:10mm 12mm 13mm;@bottom-left{content:${cssStr(["Course map",p.code,p.title].filter(has).join(" · "))};font:7pt Arial,sans-serif;color:#667680}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7pt Arial,sans-serif;color:#667680}}`;
 }
-function doPrint(){printDoc();window.print()}
-window.addEventListener("beforeprint",printDoc);
+let printMode="doc";
+function doPrint(){printMode="doc";document.body.classList.remove("print-seq");window.print()}
+function doPrintSeq(){printMode="seq";document.body.classList.add("print-seq");window.print()}
+window.addEventListener("beforeprint",()=>{if(printMode==="seq")printSeq();else printDoc()});
+window.addEventListener("afterprint",()=>{printMode="doc";document.body.classList.remove("print-seq")});
+$("printSeqBtn").onclick=doPrintSeq;$("printSeqBtn2").onclick=doPrintSeq;
 // Help pop-ups: any element with data-help="<dialog id>" opens that dialog.
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-help]");if(!b)return;
