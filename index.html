@@ -243,7 +243,9 @@ main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;
       <div class="field span-4"><label for="team">Teaching team</label><input id="team" placeholder="Coordinator and others who design or teach the course"></div>
       <div class="field span-2"><label for="studyMode">Study mode(s)</label><input id="studyMode" list="modeList" placeholder="e.g. On campus"></div>
       <div class="field span-6"><label for="prescription">Course prescription</label><textarea id="prescription" class="short" placeholder="The official course description from the calendar"></textarea></div>
-      <div class="field span-6"><label for="overview">Course overview</label><textarea id="overview" placeholder="What the course is about, who it is for and how it fits the programme"></textarea></div>
+      <div class="field span-6"><label for="overview">Course overview</label><textarea id="overview" placeholder="What the course is about, who it is for and how it fits the programme. You can list the main topics, one per line."></textarea></div>
+      <div class="field span-3"><label for="prereqs">Prerequisites</label><input id="prereqs" placeholder="e.g. MATHS 101, or None"></div>
+      <div class="field span-3"><label for="leadsTo">Prepares students for</label><input id="leadsTo" placeholder="e.g. MATHS 201 and further study"></div>
     </div>
     <datalist id="modeList"><option>On campus</option><option>Online</option><option>Blended</option><option>On campus and online</option></datalist>
     <datalist id="semesterList"><option>Semester 1</option><option>Semester 2</option><option>Summer School</option><option>Quarter 1</option><option>Quarter 2</option><option>Quarter 3</option><option>Quarter 4</option></datalist>
@@ -359,7 +361,7 @@ main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;
       <p>John Biggs' idea of constructive alignment is that outcomes, teaching activities and assessment should all match. If an outcome says <em>evaluate</em>, students need weeks where they practise evaluating, and an assessment that asks them to evaluate.</p>
       <p>The course map shows this: every outcome row should have dots in some weeks and at least one assessment.</p></section>
     <section class="abc-type help-card"><h3>Link to the programme</h3>
-      <p>Each course outcome should contribute to the programme's graduate profile. Record which graduate profile elements each assessment covers in section 3, using the names or numbers from your programme documents.</p></section>
+      <p>Each course outcome should contribute to the programme's graduate profile (sometimes called graduate capabilities or attributes). Next to each outcome, note the elements it builds towards, using the codes or names from your programme documents, such as "GP1, GP3". Do the same for each assessment in section 3.</p><p>Use the same codes as the programme does. The Programme Map tool can then read this file and show where each programme outcome is taught and assessed.</p></section>
   </div>
 </div></dialog>
 
@@ -377,7 +379,7 @@ main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;
       <li>Leave time for feedback on one task to help with the next.</li></ul></section>
     <section class="abc-type help-card"><h3>Summative and formative</h3>
       <p><strong>Summative</strong> assessment counts towards the final grade and judges what students have achieved.</p>
-      <p><strong>Formative</strong> assessment gives feedback so students can improve, and usually carries little or no weight. Practice quizzes, draft feedback and peer review are common examples.</p></section>
+      <p><strong>Formative</strong> assessment gives feedback so students can improve, and usually carries little or no weight. Practice quizzes, draft feedback and peer review are common examples.</p><p>Set each assessment's <strong>Purpose</strong> to show which it is. Use <strong>What students do</strong> for the parts of a task, the tools students use and any sub-weightings.</p></section>
     <section class="abc-type help-card"><h3>Individual or group</h3>
       <p>Group work builds teamwork and is closer to many workplaces, but makes individual achievement harder to judge. Many courses add an individual part to a group task, such as a reflection or peer evaluation, so each student's mark reflects their own contribution.</p></section>
     <section class="abc-type help-card"><h3>Graduate profile elements</h3>
@@ -445,6 +447,7 @@ main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;
       <tr><td>Readings</td><td>Set readings, videos or other preparation.</td></tr>
       <tr><td>Learning activities</td><td>What students do, and whether it is synchronous (live, at the same time) or asynchronous (in their own time).</td></tr>
       <tr><td>Evaluation and feedback</td><td>How you'll check learning and give feedback that week, such as quizzes, exit tickets, draft feedback or student surveys.</td></tr>
+      <tr><td>Location / tool</td><td>Where or how each part of the week happens, such as "Lecture: Canvas video; Tutorial: Zoom" or "Lab B201".</td></tr>
       </tbody></table></section>
     <section class="abc-type help-card"><h3>Before teaching starts</h3>
       <p>Use the "Before publish", "2 weeks prior" and "1 week prior" weeks for set-up: publishing the course page, a welcome message, releasing week 1 readings and checking reading lists and rooms.</p></section>
@@ -485,20 +488,21 @@ main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;
 const FACULTIES=["Law","Arts and Education","Business School","Engineering and Design","Medical and Health Sciences","Science","Other"];
 const ASSESS_TYPES=["Assignment","Essay","Report","Test","Quiz","Exam","Presentation","Project","Portfolio","Practical or lab","Reflection","Participation","Formative task"];
 const DEFAULT_WEEKS=["Before publish","2 weeks prior","1 week prior","Week 1","Week 2","Week 3","Week 4","Week 5","Week 6","Mid-sem. 1","Mid-sem. 2","Week 7","Week 8","Week 9","Week 10","Week 11","Week 12","Study week","Exam Week 1","Exam Week 2"];
-const DETAIL_KEYS=["faculty","facultyOther","programme","code","title","year","semester","points","team","studyMode","prescription","overview","methods"];
-const A_FIELDS=["name","type","start","due","dueDate","grade","mode","gp","lane","hours","location","where"];
+const DETAIL_KEYS=["faculty","facultyOther","programme","code","title","year","semester","points","team","studyMode","prescription","overview","prereqs","leadsTo","methods"];
+const A_FIELDS=["name","type","purpose","desc","start","due","dueDate","grade","mode","gp","lane","hours","location","where"];
 const SEQ_ROWS=[["modules","Modules","e.g. Module 1: How people learn","module"],["instruction","Instruction","e.g. Weekly lecture","instruction"],["activities","Learning activities","e.g. Case study tutorials","activity"],["feedback","Feedback","e.g. Quiz feedback (automated)","feedback"]];
 const S_FIELDS=["row","text","start","end","location","where"];
 const WHERE=[["","Not set"],["campus","On campus"],["online","Online"],["both","Both"]];
-const W_FIELDS=["label","dates","objectives","topics","readings","activities","feedback"];
-const W_TEXT=[["objectives","Weekly learning objectives","What students will be able to do by the end of the week"],["topics","Topics covered","One topic per line"],["readings","Readings","Set readings or preparation, one per line"],["activities","Learning activities","e.g. Lecture (sync), online quiz (async)"],["feedback","Evaluation and feedback","e.g. Exit ticket, feedback on drafts"]];
+const W_FIELDS=["label","dates","objectives","topics","readings","activities","feedback","location"];
+const W_TEXT=[["objectives","Weekly learning objectives","What students will be able to do by the end of the week",3],["topics","Topics covered","One topic per line",3],["readings","Readings","Set readings or preparation, one per line",2],["activities","Learning activities","e.g. Lecture (sync), online quiz (async)",2],["feedback","Evaluation and feedback","e.g. Exit ticket, feedback on drafts",2],["location","Location / tool","Where each part happens, e.g. Lecture: Canvas video; Tutorial: Zoom",6]];
+const PURPOSES=["","Summative","Formative"];
 const STORAGE_KEY="courseMap.map.v1";
 const MM=96/25.4;
 const newId=p=>p+Math.random().toString(36).slice(2,9);
-const blankOutcome=()=>({id:newId("o"),text:""});
-const blankAssessment=()=>({id:newId("a"),name:"",type:"",start:"",due:"",dueDate:"",grade:"",mode:"",gp:"",lane:"",hours:"",location:"",where:"",ilos:[]});
+const blankOutcome=()=>({id:newId("o"),text:"",gp:""});
+const blankAssessment=()=>({id:newId("a"),name:"",type:"",purpose:"",desc:"",start:"",due:"",dueDate:"",grade:"",mode:"",gp:"",lane:"",hours:"",location:"",where:"",ilos:[]});
 const blankSeq=(row,start,end)=>({id:newId("s"),row,text:"",start:start||"",end:end||start||"",location:"",where:""});
-const blankWeek=label=>({id:newId("w"),label:label||"",dates:"",objectives:"",topics:"",readings:"",activities:"",feedback:"",ilos:[]});
+const blankWeek=label=>({id:newId("w"),label:label||"",dates:"",objectives:"",topics:"",readings:"",activities:"",feedback:"",location:"",ilos:[]});
 function blank(){const p={};DETAIL_KEYS.forEach(k=>p[k]="");p.outcomes=[blankOutcome()];p.assessments=[blankAssessment()];p.weeks=DEFAULT_WEEKS.map(blankWeek);p.sequence=[];p.includeEmptyWeeks=false;return p}
 // Turn anything loaded from a file or the browser into a well-formed course map, so bad data can't break the page.
 function normalise(data){
@@ -508,7 +512,7 @@ function normalise(data){
   const d=obj(data),p={},seen=new Set();
   const id=(v,pre)=>{let s=str(v);if(!s||seen.has(s))s=newId(pre);seen.add(s);return s};
   DETAIL_KEYS.forEach(k=>p[k]=str(d[k]));
-  p.outcomes=arr(d.outcomes).map(x=>{const o=obj(typeof x==="string"?{text:x}:x);return{id:id(o.id,"o"),text:str(o.text)}});
+  p.outcomes=arr(d.outcomes).map(x=>{const o=obj(typeof x==="string"?{text:x}:x);return{id:id(o.id,"o"),text:str(o.text),gp:str(o.gp)}});
   const oIds=new Set(p.outcomes.map(o=>o.id));
   p.weeks=arr(d.weeks).map(x=>{const o=obj(x),w={id:id(o.id,"w")};W_FIELDS.forEach(f=>w[f]=str(o[f]));w.ilos=arr(o.ilos).map(str).filter(i=>oIds.has(i));return w});
   const wIds=new Set(p.weeks.map(w=>w.id));
@@ -517,7 +521,7 @@ function normalise(data){
   const rows=SEQ_ROWS.map(r=>r[0]),wh=WHERE.map(w=>w[0]);
   p.sequence=arr(d.sequence).map(x=>{const o=obj(x),it={id:id(o.id,"s")};S_FIELDS.forEach(f=>it[f]=str(o[f]));
     if(!rows.includes(it.row))it.row="activities";if(!wIds.has(it.start))it.start="";if(!wIds.has(it.end))it.end="";if(!wh.includes(it.where))it.where="";return it});
-  p.assessments.forEach(a=>{if(!wh.includes(a.where))a.where=""});
+  p.assessments.forEach(a=>{if(!wh.includes(a.where))a.where="";if(!PURPOSES.includes(a.purpose))a.purpose=/formative/i.test(a.purpose)?"Formative":/summative/i.test(a.purpose)?"Summative":""});
   p.includeEmptyWeeks=d.includeEmptyWeeks===true;
   return p;
 }
@@ -565,7 +569,7 @@ function weekAssessments(p,wi){
   p.assessments.forEach((a,i)=>{const sp=aSpan(p,a);if(!sp)return;if(sp.due===wi)due.push(i);else if(wi>=sp.from&&wi<=sp.to)running.push(i)});
   return{due,running};
 }
-const weekHasContent=w=>["objectives","topics","readings","activities","feedback"].some(f=>has(w[f]))||w.ilos.length>0;
+const weekHasContent=w=>["objectives","topics","readings","activities","feedback","location"].some(f=>has(w[f]))||w.ilos.length>0;
 
 // ---------- Form ----------
 function setFields(){
@@ -589,7 +593,8 @@ const moveBtns=`<button class="icon-btn" data-action="up" title="Move up" aria-l
 function renderOutcomes(){
   $("outcomes").innerHTML=map.outcomes.map((o,i)=>`<div class="item" data-index="${i}">
     <div class="item-top"><span class="item-title">Outcome ${i+1}</span><div class="item-actions">${moveBtns}<button class="icon-btn" data-action="remove" title="Remove">Remove</button></div></div>
-    <div class="field"><textarea class="short" aria-label="Learning outcome ${i+1}" data-key="text" placeholder="e.g. Explain how...">${esc(o.text)}</textarea></div></div>`).join("")
+    <div class="grid"><div class="field span-4"><textarea class="short" aria-label="Learning outcome ${i+1}" data-key="text" placeholder="e.g. Explain how...">${esc(o.text)}</textarea></div>
+    <div class="field span-2"><div class="label-row"><label>Graduate profile / capabilities</label><button type="button" class="abc-help" data-help="assessDialog" title="What is the graduate profile?">?</button></div><input aria-label="Outcome ${i+1} graduate profile elements" data-key="gp" value="${esc(o.gp)}" placeholder="e.g. GP1, GP3"></div></div></div>`).join("")
     ||`<div class="graph-empty">No outcomes yet. Use + Add outcome.</div>`;
 }
 function weekOptions(sel,emptyLabel){
@@ -601,7 +606,9 @@ function renderAssessments(){
     <div class="item-top"><span class="item-title">Assessment ${i+1}</span><div class="item-actions">${moveBtns}<button class="icon-btn" data-action="duplicate" title="Duplicate">Duplicate</button><button class="icon-btn" data-action="remove" title="Remove">Remove</button></div></div>
     <div class="grid">
       <div class="field span-4"><label>Name</label><input aria-label="Assessment ${i+1} name" data-key="name" value="${esc(a.name)}" placeholder="e.g. Research essay"></div>
-      <div class="field span-2"><label>Type</label><input aria-label="Assessment ${i+1} type" data-key="type" value="${esc(a.type)}" list="typeList" placeholder="Choose or type"></div>
+      <div class="field span-1"><label>Type</label><input aria-label="Assessment ${i+1} type" data-key="type" value="${esc(a.type)}" list="typeList" placeholder="Choose or type"></div>
+      <div class="field span-1"><label>Purpose</label><select aria-label="Assessment ${i+1} summative or formative" data-key="purpose">${PURPOSES.map(x=>`<option value="${x}" ${a.purpose===x?"selected":""}>${x||"Not set"}</option>`).join("")}</select></div>
+      <div class="field span-6"><label>What students do</label><textarea class="short" aria-label="Assessment ${i+1} description" data-key="desc" placeholder="Parts of the task, tools used and any sub-weightings, e.g. Written task, aural test and performance (10% each), open for 2 weeks">${esc(a.desc)}</textarea></div>
       <div class="field span-2"><label>Start week</label><select aria-label="Assessment ${i+1} start week" data-key="start">${weekOptions(a.start,"Not set")}</select></div>
       <div class="field span-2"><label>Due week</label><select aria-label="Assessment ${i+1} due week" data-key="due">${weekOptions(a.due,"Not set")}</select></div>
       <div class="field span-2"><label>Due date</label><input aria-label="Assessment ${i+1} due date" data-key="dueDate" value="${esc(a.dueDate)}" placeholder="e.g. Fri 27 Mar, 11.59pm"></div>
@@ -610,9 +617,9 @@ function renderAssessments(){
       <div class="field span-1"><div class="label-row"><label>Lane</label><button type="button" class="abc-help" data-help="laneDialog">?</button></div><select aria-label="Assessment ${i+1} lane" data-key="lane">${["","Lane 1","Lane 2"].map(x=>`<option value="${x}" ${a.lane===x?"selected":""}>${x||"Not set"}</option>`).join("")}</select></div>
       <div class="field span-2"><label>Learning hours</label><input aria-label="Assessment ${i+1} learning hours" data-key="hours" type="number" min="0" step="any" value="${esc(a.hours)}" placeholder="e.g. 30"></div>
       <div class="field span-3"><span class="lbl">Learning outcomes assessed</span>${chips(map,a.ilos,`Assessment ${i+1} outcomes`)}</div>
+      <div class="field span-3"><label>Graduate profile elements assessed</label><input aria-label="Assessment ${i+1} graduate profile elements" data-key="gp" value="${esc(a.gp)}" placeholder="e.g. GP1 Disciplinary knowledge, GP3 Communication"></div>
       <div class="field span-4"><label>Location / tool</label><input aria-label="Assessment ${i+1} location or tool" data-key="location" value="${esc(a.location)}" placeholder="e.g. Exam hall, or submitted online"></div>
       <div class="field span-2"><label>On campus or online</label><select aria-label="Assessment ${i+1} on campus or online" data-key="where">${WHERE.map(([v,l])=>`<option value="${v}" ${a.where===v?"selected":""}>${l}</option>`).join("")}</select></div>
-      <div class="field span-3"><label>Graduate profile elements assessed</label><input aria-label="Assessment ${i+1} graduate profile elements" data-key="gp" value="${esc(a.gp)}" placeholder="e.g. GP1 Disciplinary knowledge, GP3 Communication"></div>
     </div></div>`).join("")||`<div class="graph-empty">No assessments yet. Use + Add assessment.</div>`;
 }
 function weekSummaryHtml(w,i){
@@ -659,7 +666,7 @@ function renderWeeks(){
         <div class="field span-2"><label>Dates</label><input aria-label="Week ${i+1} dates" data-key="dates" value="${esc(w.dates)}" placeholder="e.g. 2–6 Mar"></div>
         <div class="field span-2"><span class="lbl">Outcomes covered</span>${chips(map,w.ilos,`Week ${i+1} outcomes`)}</div>
         <div class="field span-6"><span class="lbl">Summative / formative assessment this week</span><div class="derived" data-derived>${weekDerived(i)}</div></div>
-        ${W_TEXT.map(([k,l,ph],j)=>`<div class="field ${j<2?"span-3":"span-2"}"><label>${l}</label><textarea class="short" aria-label="${esc(w.label||"Week "+(i+1))} ${l}" data-key="${k}" placeholder="${esc(ph)}">${esc(w[k])}</textarea></div>`).join("")}
+        ${W_TEXT.map(([k,l,ph,span])=>span===6?`<div class="field span-6"><label>${l}</label><input aria-label="${esc(w.label||"Week "+(i+1))} ${l}" data-key="${k}" value="${esc(w[k])}" placeholder="${esc(ph)}"></div>`:`<div class="field span-${span}"><label>${l}</label><textarea class="short" aria-label="${esc(w.label||"Week "+(i+1))} ${l}" data-key="${k}" placeholder="${esc(ph)}">${esc(w[k])}</textarea></div>`).join("")}
       </div>
     </div></details>`).join("")||`<div class="graph-empty">No weeks yet. Use + Add week or Reset to standard semester.</div>`;
   $("toggleWeeks").textContent=map.weeks.length&&map.weeks.every(w=>openWeeks.has(w.id))?"Close all":"Open all";
@@ -852,7 +859,7 @@ $("fileInput").onchange=async e=>{
 };
 function mapHasContent(){
   syncFields();const p=map;
-  return DETAIL_KEYS.some(k=>has(p[k]))||p.outcomes.some(o=>has(o.text))||p.assessments.some(a=>A_FIELDS.some(f=>has(a[f]))||a.ilos.length)||p.weeks.some(weekHasContent)||p.sequence.length>0
+  return DETAIL_KEYS.some(k=>has(p[k]))||p.outcomes.some(o=>has(o.text)||has(o.gp))||p.assessments.some(a=>A_FIELDS.some(f=>has(a[f]))||a.ilos.length)||p.weeks.some(weekHasContent)||p.sequence.length>0
     ||p.weeks.length!==DEFAULT_WEEKS.length||p.weeks.some((w,i)=>w.label!==DEFAULT_WEEKS[i]);
 }
 $("newBtn").onclick=()=>{if(!mapHasContent()||confirm("Start a new course map? This clears the current map from this browser. Use Save to file first if you want to keep it.")){map=blank();openWeeks.clear();setFields()}};
@@ -1056,10 +1063,11 @@ function buildPrint(p){
   // Details
   const metaCells=[["Faculty",faculty],["Programme",p.programme],["Course code",p.code],["Year",p.year],["Semester",p.semester],["Points",p.points]];
   const meta=table(metaCells.map(c=>c[0]),[`<tr>${metaCells.map(c=>`<td>${escPrint(c[1])}</td>`).join("")}</tr>`],"meta",["22%","26%","13%","11%","15%","13%"]);
-  const descRows=[["Teaching team",p.team],["Study mode(s)",p.studyMode],["Course prescription",p.prescription],["Course overview",p.overview]].filter(r=>has(r[1]));
+  const descRows=[["Teaching team",p.team],["Study mode(s)",p.studyMode],["Course prescription",p.prescription],["Course overview",p.overview],["Prerequisites",p.prereqs],["Prepares students for",p.leadsTo]].filter(r=>has(r[1]));
   const desc=descRows.length?`<table class="doc-table">${`<colgroup><col style="width:15%"><col></colgroup>`}<tbody>${descRows.map(r=>`<tr><th>${r[0]}</th><td>${escPrint(r[1])}</td></tr>`).join("")}</tbody></table>`:"";
   // Outcomes and methods
-  const outcomes=table(["#","Intended learning outcome"],p.outcomes.length?p.outcomes.map((o,i)=>`<tr><td class="num">${i+1}</td><td>${escPrint(o.text)}</td></tr>`):[`<tr><td colspan="2" class="muted-print">No learning outcomes entered.</td></tr>`],"",["2.6em","auto"]);
+  const oGp=p.outcomes.some(o=>has(o.gp));
+  const outcomes=table(["#","Intended learning outcome"].concat(oGp?["Graduate profile"]:[]),p.outcomes.length?p.outcomes.map((o,i)=>`<tr><td class="num">${i+1}</td><td>${escPrint(o.text)}</td>${oGp?`<td>${escPrint(o.gp)}</td>`:""}</tr>`):[`<tr><td colspan="${oGp?3:2}" class="muted-print">No learning outcomes entered.</td></tr>`],"",["2.6em","auto"].concat(oGp?["24%"]:[]));
   const secO=`<div class="sec keep"><div class="section-heading">Intended learning outcomes</div><p class="lead">By the end of this course, students will be able to:</p>${outcomes}</div>`;
   const secM=has(p.methods)?`<div class="sec keep"><div class="section-heading">Teaching and learning methods</div><table class="doc-table"><tbody><tr><td>${escPrint(p.methods)}</td></tr></tbody></table></div>`:"";
   const short=p.outcomes.reduce((s,o)=>s+o.text.length,0)<900&&p.methods.length<900;
@@ -1068,7 +1076,7 @@ function buildPrint(p){
   const A=p.assessments.filter(a=>A_FIELDS.some(f=>has(a[f]))||a.ilos.length);
   const opt={mode:A.some(a=>has(a.mode)),gp:A.some(a=>has(a.gp)),lane:A.some(a=>has(a.lane)),hours:A.some(a=>has(a.hours)),start:A.some(a=>a.start)};
   const cols=[["#","2.2em"],["Assessment","auto"]].concat(opt.start?[["Start","9%"]]:[],[["Due","12%"],["Grade","5.5%"]],opt.mode?[["Individual or group","8.5%"]]:[],[["Outcomes","7%"]],opt.gp?[["Graduate profile","15%"]]:[],opt.lane?[["Lane","5.5%"]]:[],opt.hours?[["Hours","5.5%"]]:[]);
-  const aRows=A.map(a=>{const i=p.assessments.indexOf(a);return `<tr><td class="num">${i+1}</td><td><strong>${esc(aName(a,i))}</strong>${has(a.type)?`<br><span class="small">${esc(a.type)}</span>`:""}</td>${opt.start?`<td>${weekWithDates(p,a.start)}</td>`:""}<td>${weekWithDates(p,a.due)}${has(a.dueDate)?`<span class="wk-dates">${esc(a.dueDate)}</span>`:""}</td><td class="r">${has(a.grade)?round1(num(a.grade))+"%":""}</td>${opt.mode?`<td>${esc(a.mode)}</td>`:""}<td>${iloNums(p,a.ilos).join(", ")}</td>${opt.gp?`<td>${escPrint(a.gp)}</td>`:""}${opt.lane?`<td class="c">${esc(a.lane.replace("Lane ",""))}</td>`:""}${opt.hours?`<td class="r">${has(a.hours)?round1(num(a.hours)):""}</td>`:""}</tr>`});
+  const aRows=A.map(a=>{const i=p.assessments.indexOf(a);return `<tr><td class="num">${i+1}</td><td><strong>${esc(aName(a,i))}</strong>${has(a.type)||has(a.purpose)?`<br><span class="small">${esc([a.type,a.purpose].filter(has).join(" · "))}</span>`:""}${has(a.desc)?`<div class="small" style="margin-top:.2em">${escPrint(a.desc)}</div>`:""}</td>${opt.start?`<td>${weekWithDates(p,a.start)}</td>`:""}<td>${weekWithDates(p,a.due)}${has(a.dueDate)?`<span class="wk-dates">${esc(a.dueDate)}</span>`:""}</td><td class="r">${has(a.grade)?round1(num(a.grade))+"%":""}</td>${opt.mode?`<td>${esc(a.mode)}</td>`:""}<td>${iloNums(p,a.ilos).join(", ")}</td>${opt.gp?`<td>${escPrint(a.gp)}</td>`:""}${opt.lane?`<td class="c">${esc(a.lane.replace("Lane ",""))}</td>`:""}${opt.hours?`<td class="r">${has(a.hours)?round1(num(a.hours)):""}</td>`:""}</tr>`});
   if(A.length){
     const gi=cols.findIndex(c=>c[0]==="Grade"),gc=gradeCheck(p),hrs=round1(A.reduce((s,a)=>s+num(a.hours),0));
     const tail=cols.slice(gi+1).map(c=>c[0]==="Hours"?`<th class="r">${hrs||""}</th>`:"<th></th>").join("");
@@ -1076,13 +1084,13 @@ function buildPrint(p){
   }else aRows.push(`<tr><td colspan="${cols.length}" class="muted-print">No assessments entered.</td></tr>`);
   const assess=table(cols.map(c=>c[0]),aRows,"",cols.map(c=>c[1]));
   const gc=gradeCheck(p);
-  const secA=`<div class="sec keep"><div class="section-heading">Assessment</div>${assess}${opt.lane?`<div class="small">Lane 1: secure, supervised assessment. Lane 2: open assessment where AI and other tools may be used.</div>`:""}</div>`;
+  const secA=`<div class="sec"><div class="section-heading">Assessment</div>${assess}${opt.lane?`<div class="small">Lane 1: secure, supervised assessment. Lane 2: open assessment where AI and other tools may be used.</div>`:""}</div>`;
   // Map
   const grid=mapGrid(p,true);
   const secMap=grid?`<div class="sec keep" id="pMap"><div class="section-heading">Course map at a glance</div>${grid}</div>`:"";
   // Weekly plan: hide empty columns and (optionally) empty weeks
   const W=p.weeks.map((w,i)=>({w,i,wa:weekAssessments(p,i)})).filter(x=>p.includeEmptyWeeks||weekHasContent(x.w)||x.wa.due.length);
-  const wc=[["ilos","Outcomes"],["assess","Assessment"],["objectives","Weekly learning objectives"],["topics","Topics covered"],["readings","Readings"],["activities","Learning activities"],["feedback","Evaluation and feedback"]]
+  const wc=[["ilos","Outcomes"],["assess","Assessment"],["objectives","Weekly learning objectives"],["topics","Topics covered"],["readings","Readings"],["activities","Learning activities"],["feedback","Evaluation and feedback"],["location","Location / tool"]]
     .filter(([k])=>k==="assess"?W.some(x=>x.wa.due.length):k==="ilos"?W.some(x=>x.w.ilos.length):W.some(x=>has(x.w[k])));
   const fixed={ilos:6,assess:11};
   const textKeys=wc.map(c=>c[0]).filter(k=>!fixed[k]);
@@ -1109,7 +1117,20 @@ function printDoc(){
   root.innerHTML=buildPrint(p);
   const setFont=pt=>root.style.setProperty("--pf",pt+"pt");
   // Use the largest text size (10pt down to 7.5pt) that doesn't add pages compared with the smallest size.
-  const pages=pt=>{setFont(pt);return Math.ceil(root.scrollHeight/(PAGE_H*0.88))};
+  // Pages are estimated by laying the blocks out in order: a section that is kept whole moves to the next page
+  // when it would cross a page break, and the week-by-week plan moves when it would start near the bottom.
+  const pages=pt=>{
+    setFont(pt);
+    const PH=PAGE_H*0.96,page=root.querySelector(".print-page");let shift=0,end=0;
+    [...page.children].forEach(el=>{
+      let top=el.offsetTop+shift;const h=el.offsetHeight,pageTop=Math.floor(top/PH)*PH;
+      const secs=el.classList.contains("sec")?[el]:[...el.querySelectorAll(".sec")];
+      const keep=secs.length&&secs.every(x=>x.classList.contains("keep"))&&h<=PH*0.85;
+      if((keep&&top+h>pageTop+PH)||(el.id==="pWeeks"&&top-pageTop>PH*0.7)){shift+=pageTop+PH-top;top=pageTop+PH}
+      end=Math.max(end,top+h);
+    });
+    return Math.ceil(end/PH);
+  };
   const sizes=[10,9.5,9,8.5,8,7.5],least=pages(7.5);
   const chosen=sizes.find(pt=>pages(pt)<=least)||8;
   setFont(chosen);
